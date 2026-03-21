@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coleção Educativa Infantil</title>
+    <style>
+        /* Import Friendly Font */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+        :root {
+            --bg-color: #E3F2FD;
+            --bg-gradient: linear-gradient(135deg, #E3F2FD 0%, #F1F8E9 100%);
+            --text-color: #2c3e50;
+            --text-light: #546E7A;
+            --card-bg: #ffffff;
+            --primary-color: #FF7043; /* Playful Orange */
+            --primary-gradient: linear-gradient(135deg, #FF7043 0%, #F4511E 100%);
+            --secondary-color: #42A5F5; /* Blue */
+            --accent-green: #66BB6A;
+            --green-gradient: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            --shadow-sm: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 13px 27px -5px rgba(50, 50, 93, 0.25), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 30px 60px -12px rgba(50, 50, 93, 0.25), 0 18px 36px -18px rgba(0, 0, 0, 0.3);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Utilities */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow-sm);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            filter: brightness(1.1);
+        }
+
+        .btn-green {
+            background: var(--green-gradient);
+            color: white;
+            font-size: 1.25rem;
+            padding: 18px 48px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .btn-green:hover {
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: var(--shadow-md);
+            filter: brightness(1.1);
+        }
+
+        .text-center { text-align: center; }
+        .badge {
+            display: inline-block;
+            background-color: #E1F5FE;
+            color: #0277BD;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border: 1px solid #B3E5FC;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #1565C0;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-weight: 600;
+        }
+
+        /* VOLUMES SECTION */
+        .volumes {
+            padding: 60px 0;
+        }
+
+        .volumes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .volume-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .volume-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Mobile Touch Animation (Active State) */
+        .volume-card:active {
+            transform: scale(0.98) translateY(0);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.1s ease;
+        }
+
+        .volume-img-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #ffffff;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+
+        .volume-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .volume-card:hover .volume-img-container img {
+            transform: scale(1.05);
+        }
+
+        /* Placeholder style */
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #E1F5FE;
+            color: #0288D1;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px dashed #B3E5FC;
+        }
+
+        .volume-card h3 {
+            font-size: 1.25rem;
+            color: #0277BD;
+            margin-bottom: 0.75rem;
+            min-height: 3.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .volume-card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .volume-card .btn {
+            width: 100%;
+            font-size: 1rem;
+            background-color: white;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 12px;
+        }
+
+        .volume-card .btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        /* COMBO BOX SECTION */
+        .combo-section {
+            padding: 80px 0 100px;
+        }
+
+        .combo-box {
+            background: #FFFFFF;
+            border: 1px solid #E1F5FE;
+            border-radius: 32px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .combo-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #FF7043, #FFCA28, #66BB6A, #42A5F5);
+        }
+
+        .combo-box h2 {
+            font-size: 2.25rem;
+            color: #1565C0;
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+
+        .price-tag {
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 16px;
+            display: inline-flex;
+        }
+
+        .old-price {
+            font-size: 1.25rem;
+            color: #90A4AE;
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+
+        .new-price {
+            font-size: 3rem;
+            color: #2E7D32;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 3rem;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .benefits-list li {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            color: #37474F;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--green-gradient);
+            color: white;
+            border-radius: 50%;
+            margin-right: 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .guarantee {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #78909C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .guarantee svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* TESTIMONIALS SECTION */
+        .testimonials-section {
+            padding: 80px 0 100px;
+            background-color: #F8FDFF;
+            border-top: 1px solid #E1F5FE;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: #1565C0;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: #FFFFFF;
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: 3px;
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            color: #455A64;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .testimonial-author {
+            font-size: 1rem;
+            color: #37474F;
+            font-weight: 800;
+        }
+
+        .testimonial-author span {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #90A4AE;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: white;
+            padding: 60px 0 30px;
+            border-top: 1px solid #E1F5FE;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #1565C0;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: #78909C;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #B0BEC5;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #F5F5F5;
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* COMING SOON STYLES */
+        .volume-card.coming-soon {
+            background-color: #FAFAFA;
+            border: 1px dashed #CFD8DC;
+        }
+        
+        .volume-card.coming-soon .btn {
+            background-color: #ECEFF1;
+            color: #90A4AE;
+            border-color: #CFD8DC;
+            cursor: default;
+            pointer-events: none;
+            box-shadow: none;
+        }
+        
+        .badge-soon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #FFCA28;
+            color: #37474F;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* BENEFITS SECTION */
+        .benefits-section {
+            padding: 60px 0;
+            background-color: #FFFFFF;
+            margin-bottom: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .benefit-card {
+            padding: 20px;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .benefit-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        /* SECURITY SECTION */
+        .security-section {
+            padding: 60px 0;
+            background-color: #F1F8E9; /* Light green tint for trust */
+            text-align: center;
+        }
+
+        .security-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            color: #455A64;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-sm);
+            font-weight: 600;
+        }
+
+        .security-icon {
+            color: var(--accent-green);
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* PAYMENT METHODS SECTION */
+        .payment-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: #FFFFFF;
+            border-top: 1px solid #E1F5FE;
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .payment-icons img {
+            height: 40px;
+            width: auto;
+            max-width: 80px;
+            object-fit: contain;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .payment-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .payment-title {
+            font-size: 1.5rem;
+            color: #1565C0;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .payment-text {
+            font-size: 1rem;
+            color: #546E7A;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* SECURITY SEAL */
+        .security-seal-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .security-seal {
+            background: #F1F8E9;
+            border: 2px solid #81C784;
+            border-radius: 16px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 320px;
+            transition: transform 0.3s ease;
+        }
+
+        .security-seal:hover {
+            transform: translateY(-3px);
+        }
+
+        .seal-icon {
+            color: #43A047;
+            width: 32px;
+            height: 32px;
+        }
+
+        .seal-info {
+            text-align: left;
+        }
+
+        .seal-main-text {
+            display: block;
+            font-weight: 800;
+            color: #2E7D32;
+            font-size: 1.1rem;
+            line-height: 1.2;
+        }
+
+        .seal-sub-text {
+            display: block;
+            font-size: 0.85rem;
+            color: #689F38;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.25rem; }
+            .hero p { font-size: 1.1rem; }
+            
+            .volumes-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .volume-card { padding: 16px; }
+            .volume-card h3 { font-size: 1rem; min-height: 3rem; }
+            .volume-card .btn { font-size: 0.9rem; padding: 10px; }
+
+            .combo-box { padding: 40px 24px; }
+            .combo-box h2 { font-size: 1.75rem; }
+            .new-price { font-size: 2.5rem; }
+            
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .volumes-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero fade-in">
+        <div class="container">
+            <span class="badge">⭐ Material Educativo #1 para Crianças</span>
+            <h1>Diversão que ensina: atividades infantis para aprender brincando</h1>
+            <p>E-books educativos em PDF para imprimir. Atividades de animais, alfabeto, datas comemorativas e coordenação motora que desenvolvem criatividade, foco e aprendizado em casa.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('volumes').scrollIntoView({behavior: 'smooth'})">
+                Garantir acesso agora
+            </button>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits-section fade-in">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 3rem;">
+                <h2>Por que escolher nossas atividades?</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">✍️</div>
+                    <div class="benefit-title">Desenvolve coordenação motora</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎨</div>
+                    <div class="benefit-title">Estimula criatividade</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🅰️</div>
+                    <div class="benefit-title">Auxilia na alfabetização</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🖨️</div>
+                    <div class="benefit-title">Atividades prontas para imprimir</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VOLUMES SECTION -->
+    <section class="volumes" id="volumes">
+        <div class="container">
+            <div class="volumes-grid">
+                
+                <!-- Volume 1 -->
+                <article class="volume-card fade-in">
+                    <div class="volume-img-container">
+                        <img src="https://i.ibb.co/dwbmf679/volume1-jpg.png" alt="Volume 1: Animais da Fazenda" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="img-placeholder" style="display:none;">Volume 1<br>Animais</div>
+                    </div>
+                    <h3>40 Desenhos de Animais da Fazenda para Colorir</h3>
+                    <p>Desenhos grandes e fáceis para estimular criatividade e coordenação.</p>
+                    <a href="https://pay.kiwify.com.br/AfP9QbT" class="btn">Comprar Volume 1 – R$19,90</a>
+                </article>
+
+                <!-- Volume 2 -->
+                <article class="volume-card fade-in">
+                    <div class="volume-img-container">
+                        <img src="https://i.ibb.co/Q3SRWXxF/volume2-jpg.png" alt="Volume 2: Alfabeto Ilustrado" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="img-placeholder" style="display:none;">Volume 2<br>Alfabeto</div>
+                    </div>
+                    <h3>Alfabeto Ilustrado – Letras de A a Z para Traçar e Aprender</h3>
+                    <p>Atividades para reconhecimento das letras e treino da escrita.</p>
+                    <a href="https://pay.kiwify.com.br/sDn1Jv9" class="btn">Comprar Volume 2 – R$19,90</a>
+                </article>
+
+                <!-- Volume 3 -->
+                <article class="volume-card fade-in">
+                    <div class="volume-img-container">
+                        <img src="https://i.ibb.co/GQPb06wj/volume3-jpg.png" alt="Volume 3: Datas Comemorativas" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="img-placeholder" style="display:none;">Volume 3<br>Datas</div>
+                    </div>
+                    <h3>Coleção Educativa Infantil – Datas Comemorativas para Colorir</h3>
+                    <p>Desenhos temáticos educativos para trabalhar o aprendizado durante o ano.</p>
+                    <a href="https://pay.kiwify.com.br/n1rhqM0" class="btn">Comprar Volume 3 – R$19,90</a>
+                </article>
+
+                <!-- Volume 4 -->
+                <article class="volume-card fade-in">
+                    <div class="volume-img-container">
+                        <img src="https://i.ibb.co/gZsrQL8w/volume4-jpg.png" alt="Volume 4: Coordenação Motora" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="img-placeholder" style="display:none;">Volume 4<br>Coordenação</div>
+                    </div>
+                    <h3>Coordenação Motora – Atividades para Treinar Habilidades Manuais</h3>
+                    <p>Exercícios práticos para desenvolver precisão e habilidades motoras.</p>
+                    <a href="https://pay.kiwify.com.br/1JvsPxA" class="btn">Comprar Volume 4 – R$19,90</a>
+                </article>
+
+                <!-- Volume 5 (Coming Soon) -->
+                <article class="volume-card coming-soon fade-in">
+                    <div class="volume-img-container">
+                        <span class="badge-soon">Em Breve</span>
+                        <div class="img-placeholder" style="display:flex; background: #F5F5F5; color: #B0BEC5; flex-direction: column; gap: 10px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+                            <span>Volume 5</span>
+                        </div>
+                    </div>
+                    <h3>Volume 5 – Novas Atividades</h3>
+                    <p>Mais diversão e aprendizado sendo preparados com carinho para os pequenos.</p>
+                    <span class="btn">Aguarde o Lançamento</span>
+                </article>
+
+                <!-- Volume 6 (Coming Soon) -->
+                <article class="volume-card coming-soon fade-in">
+                    <div class="volume-img-container">
+                        <span class="badge-soon">Em Breve</span>
+                        <div class="img-placeholder" style="display:flex; background: #F5F5F5; color: #B0BEC5; flex-direction: column; gap: 10px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                            <span>Volume 6</span>
+                        </div>
+                    </div>
+                    <h3>Volume 6 – Surpresa Especial</h3>
+                    <p>Uma coleção exclusiva chegando em breve para completar a diversão.</p>
+                    <span class="btn">Aguarde o Lançamento</span>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COMBO BOX SECTION -->
+    <section class="combo-section fade-in" style="background-color: #FFF8E1;">
+        <div class="container">
+            <div class="combo-box" style="background: white; border-color: #FFE082;">
+                <h2>Combo Completo – 4 Volumes</h2>
+                <p style="margin-bottom: 2rem; color: #546E7A; font-size: 1.1rem;">Mais de 160 atividades educativas em PDF para imprimir. Ideal para estimular aprendizado e desenvolvimento de forma prática e divertida.</p>
+                
+                <div class="price-tag">
+                    <span class="old-price">De R$79,90</span>
+                    <span class="new-price">Por R$49,90</span>
+                </div>
+
+                <a href="https://pay.kiwify.com.br/A1CeAlA" class="btn btn-green" style="font-size: 1.4rem; padding: 20px 50px;">Garantir acesso completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY SECTION -->
+    <section class="security-section fade-in">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <h2>Compra Segura e Acesso Imediato</h2>
+            </div>
+            <div class="security-list">
+                <div class="security-item">
+                    <svg class="security-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Produto 100% digital em PDF
+                </div>
+                <div class="security-item">
+                    <svg class="security-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Acesso imediato
+                </div>
+                <div class="security-item">
+                    <svg class="security-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    Pagamento seguro
+                </div>
+                <div class="security-item">
+                    <svg class="security-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2.4-9h9.2l1.6 8H4.8l1.6-8z"></path></svg>
+                    Imprima quantas vezes quiser
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que as mamães dizem</h2>
+                <p>Junte-se a centenas de famílias satisfeitas</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Meu filho de 4 anos amou! Os desenhos são lindos e fáceis de pintar. Me salvou nas férias."</p>
+                    <div class="testimonial-author">
+                        Mariana S.
+                        <span>São Paulo</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Material de excelente qualidade. Imprimi em casa e ficou perfeito. O volume do alfabeto é ótimo."</p>
+                    <div class="testimonial-author">
+                        Fernanda L.
+                        <span>Curitiba</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Ótimo custo-benefício. O combo vale a pena. Recomendo para todas as mães."</p>
+                    <div class="testimonial-author">
+                        Patrícia O.
+                        <span>Belo Horizonte</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT METHODS SECTION -->
+    <section class="payment-section fade-in">
+        <div class="container">
+            <div class="payment-icons">
+                <!-- Pix -->
+                <img src="https://i.ibb.co/tMJDrdcx/Pix.png" alt="Pix" title="Pix">
+                <!-- Visa -->
+                <img src="https://i.ibb.co/PZdD4B3F/Visa.jpg" alt="Visa" title="Visa">
+                <!-- Mastercard -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" title="Mastercard">
+                <!-- Boleto -->
+                <img src="https://logodownload.org/wp-content/uploads/2019/09/boleto-logo.png" alt="Boleto" title="Boleto">
+            </div>
+            
+            <h3 class="payment-title">Formas de pagamento seguras</h3>
+            <p class="payment-text">Aceitamos Pix, cartão de crédito e boleto. Compra 100% segura e liberação imediata após o pagamento.</p>
+
+            <div class="security-seal-container">
+                <div class="security-seal">
+                    <svg class="seal-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <div class="seal-info">
+                        <span class="seal-main-text">Compra 100% Segura</span>
+                        <span class="seal-sub-text">Seus dados estão protegidos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Coleção Educativa Infantil</div>
+                <div class="footer-links">
+                    <a href="politica-de-privacidade.html">Política de Privacidade</a>
+                    <a href="termos-de-uso.html">Termos de Uso</a>
+                    <a href="contato.html">Contato</a>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 Coleção Educativa Infantil. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enable :active state on iOS
+        document.addEventListener("touchstart", function(){}, true);
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Button click tracking (optional)
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Allow default link behavior
+                const text = this.innerText;
+                console.log('User clicked:', text);
+            });
+        });
+    </script>
+</body>
+</html>
